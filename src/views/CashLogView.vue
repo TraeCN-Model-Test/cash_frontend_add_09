@@ -89,23 +89,30 @@
       </el-tab-pane>
       
       <el-tab-pane label="财务报表" name="reports">
-        <DataList
-          title="财务报表"
-          :data="reports"
-          :columns="reportColumns"
-          :loading="loading"
-          :pagination="reportsPagination"
-          @page-change="handleReportsPageChange"
+        <ReportVisualization
+          v-if="reports.length > 0"
+          :report-data="reports[0]"
         />
+        <div v-else class="no-data">
+          <el-empty description="暂无报表数据，请调整筛选条件后重试" />
+        </div>
       </el-tab-pane>
-    </el-tabs>
+      </el-tabs>
   </div>
 </template>
+
+<style scoped>
+.no-data {
+  padding: 40px;
+  text-align: center;
+}
+</style>
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import FilterForm from '../components/FilterForm.vue'
 import DataList from '../components/DataList.vue'
+import ReportVisualization from '../components/ReportVisualization.vue'
 import { List, Wallet, Document } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { getTodos, getTransactions, getReports } from '../api/index.js'
